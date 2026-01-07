@@ -1,5 +1,25 @@
 package com.finance.personalfinancetracker.service;
+import com.finance.personalfinancetracker.domain.Account;
+import com.finance.personalfinancetracker.domain.Category;
+import com.finance.personalfinancetracker.domain.Transaction;
+import com.finance.personalfinancetracker.domain.User;
+import com.finance.personalfinancetracker.domain.enums.TransactionType;
+import com.finance.personalfinancetracker.dto.request.TransactionRequest;
+import com.finance.personalfinancetracker.dto.response.TransactionResponse;
+import com.finance.personalfinancetracker.exception.BadRequestException;
+import com.finance.personalfinancetracker.exception.ResourceNotFoundException;
+import com.finance.personalfinancetracker.repository.TransactionRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Service
+@RequiredArgsConstructor
+@Transactional
 public class TransactionService {
 
     private final TransactionRepository transactionRepository;
@@ -198,6 +218,19 @@ public class TransactionService {
         accountService.UpdateBalance(transaction.getAccount().getId(), balanceChange);
 
         transactionRepository.delete(transaction);
+    }
+
+    /**
+     * Get all transactions for a user
+     */
+    public List<TransactionResponse> getUserTransactions(String username) {
+        User user = userService.getUserByUsername(username);
+
+        List<Transaction> transactions = transactionRepository.findByUserId(user.getId());
+
+        return transactions.stream()
+                .map(this::convertToResponse)
+                .collect(Collectors.toList());
     }
 
     /**

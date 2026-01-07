@@ -1,4 +1,9 @@
 package com.finance.personalfinancetracker.domain.enums;
 
-public class AccosuntType {
+public enum AccountType {
+    CHECKING,
+    SAVINGS,
+    CREDIT_CARD,
+    CASH,
+    INVESTMENT
 }

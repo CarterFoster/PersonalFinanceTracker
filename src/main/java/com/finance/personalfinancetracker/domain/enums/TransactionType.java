@@ -1,4 +1,6 @@
 package com.finance.personalfinancetracker.domain.enums;
 
-public class TransactionType {
+public enum TransactionType {
+    INCOME,
+    EXPENSE
 }

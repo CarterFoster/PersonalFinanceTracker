@@ -1,0 +1,38 @@
+# Compiled class files
+*.class
+target/
+*.jar
+*.war
+*.ear
+
+# IDE specific files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.DS_Store
+
+# Maven
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Spring Boot
+application-*.properties
+!application.properties
+!application-dev.properties
+!application-prod.properties
+
+# Logs
+*.log
+logs/
+
+# Database files
+*.db
+*.h2.db
+
+# Environment variables
+.env
+
+# OS files
+Thumbs.db

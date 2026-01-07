@@ -1,4 +1,6 @@
 package com.finance.personalfinancetracker.domain.enums;
 
-public class CategoryType {
+public enum CategoryType {
+    INCOME,
+    EXPENSE
 }
