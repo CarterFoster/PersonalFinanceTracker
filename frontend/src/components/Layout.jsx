@@ -50,8 +50,11 @@ export default function Layout() {
     <div className="app-shell">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <div className="brand-mark">$</div>
-          <span>Finance Tracker</span>
+          <div className="brand-mark">₣</div>
+          <div>
+            <div className="brand-name">Finance Tracker</div>
+            <div className="brand-sub">Personal dashboard</div>
+          </div>
         </div>
         <nav className="sidebar-nav">
           {NAV.map(({ to, label, icon }) => (

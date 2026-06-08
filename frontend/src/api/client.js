@@ -3,18 +3,24 @@ async function request(path, options = {}) {
     headers: { 'Content-Type': 'application/json', ...options.headers },
     ...options,
   })
+
+  if (res.status === 204) return null
+
+  // Read the body exactly once — the stream can only be consumed once
+  const text = await res.text()
+
   if (!res.ok) {
-    let msg
+    let msg = text
     try {
-      const body = await res.json()
-      msg = body.message || body.error || JSON.stringify(body)
+      const body = JSON.parse(text)
+      msg = body.message || body.error || text
     } catch {
-      msg = await res.text()
+      // body wasn't JSON — use raw text as-is
     }
     throw new Error(msg || `Request failed: ${res.status}`)
   }
-  if (res.status === 204) return null
-  return res.json()
+
+  return text ? JSON.parse(text) : null
 }
 
 export const accountsApi = {

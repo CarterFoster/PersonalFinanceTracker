@@ -40,15 +40,15 @@ export default function Dashboard() {
           <div className="stat-label">Total Balance</div>
           <div className="stat-value">{fmt(totalBalance)}</div>
         </div>
-        <div className="stat-card">
+        <div className="stat-card income-card">
           <div className="stat-label">Total Income</div>
           <div className="stat-value green">{fmt(totalIncome)}</div>
         </div>
-        <div className="stat-card">
+        <div className="stat-card expense-card">
           <div className="stat-label">Total Expenses</div>
           <div className="stat-value red">{fmt(totalExpenses)}</div>
         </div>
-        <div className="stat-card">
+        <div className={`stat-card ${net >= 0 ? 'income-card' : 'expense-card'}`}>
           <div className="stat-label">Net</div>
           <div className={`stat-value ${net >= 0 ? 'green' : 'red'}`}>{fmt(net)}</div>
         </div>
