@@ -7,6 +7,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,58 +20,38 @@ public class AccountController {
 
     private final AccountService accountService;
 
-    // Temporary hardcoded username - will be replaced with JWT authentication in Phase 4
-    private static final String TEMP_USERNAME = "testuser";
-
-    /**
-     * Create a new account
-     * POST /api/accounts
-     */
     @PostMapping
-    public ResponseEntity<AccountResponse> createAccount(@Valid @RequestBody AccountRequest request) {
-        AccountResponse response = accountService.createAccount(request, TEMP_USERNAME);
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    public ResponseEntity<AccountResponse> createAccount(
+            @Valid @RequestBody AccountRequest request,
+            @AuthenticationPrincipal UserDetails user) {
+        return new ResponseEntity<>(accountService.createAccount(request, user.getUsername()), HttpStatus.CREATED);
     }
 
-    /**
-     * Get all accounts for the current user
-     * GET /api/accounts
-     */
     @GetMapping
-    public ResponseEntity<List<AccountResponse>> getAllAccounts() {
-        List<AccountResponse> accounts = accountService.getUserAccounts(TEMP_USERNAME);
-        return ResponseEntity.ok(accounts);
+    public ResponseEntity<List<AccountResponse>> getAllAccounts(@AuthenticationPrincipal UserDetails user) {
+        return ResponseEntity.ok(accountService.getUserAccounts(user.getUsername()));
     }
 
-    /**
-     * Get a specific account by ID
-     * GET /api/accounts/{id}
-     */
     @GetMapping("/{id}")
-    public ResponseEntity<AccountResponse> getAccountById(@PathVariable Long id) {
-        AccountResponse response = accountService.getAccountByIdForUser(id, TEMP_USERNAME);
-        return ResponseEntity.ok(response);
+    public ResponseEntity<AccountResponse> getAccountById(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails user) {
+        return ResponseEntity.ok(accountService.getAccountByIdForUser(id, user.getUsername()));
     }
 
-    /**
-     * Update an account
-     * PUT /api/accounts/{id}
-     */
     @PutMapping("/{id}")
     public ResponseEntity<AccountResponse> updateAccount(
             @PathVariable Long id,
-            @Valid @RequestBody AccountRequest request) {
-        AccountResponse response = accountService.updateAccount(id, request, TEMP_USERNAME);
-        return ResponseEntity.ok(response);
+            @Valid @RequestBody AccountRequest request,
+            @AuthenticationPrincipal UserDetails user) {
+        return ResponseEntity.ok(accountService.updateAccount(id, request, user.getUsername()));
     }
 
-    /**
-     * Delete an account
-     * DELETE /api/accounts/{id}
-     */
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteAccount(@PathVariable Long id) {
-        accountService.deleteAccount(id, TEMP_USERNAME);
+    public ResponseEntity<Void> deleteAccount(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails user) {
+        accountService.deleteAccount(id, user.getUsername());
         return ResponseEntity.noContent().build();
     }
 }

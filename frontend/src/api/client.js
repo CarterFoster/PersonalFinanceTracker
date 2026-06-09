@@ -1,8 +1,21 @@
 async function request(path, options = {}) {
+  const token = localStorage.getItem('ft_token')
+
   const res = await fetch(`/api${path}`, {
-    headers: { 'Content-Type': 'application/json', ...options.headers },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token && { Authorization: `Bearer ${token}` }),
+      ...options.headers,
+    },
     ...options,
   })
+
+  if (res.status === 401) {
+    localStorage.removeItem('ft_token')
+    localStorage.removeItem('ft_user')
+    window.location.href = '/auth'
+    return
+  }
 
   if (res.status === 204) return null
 

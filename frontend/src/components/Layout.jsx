@@ -1,8 +1,9 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useAuth } from '../contexts/AuthContext'
 
 const NAV = [
   {
-    to: '/dashboard',
+    to: '/app/dashboard',
     label: 'Dashboard',
     icon: (
       <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -14,7 +15,7 @@ const NAV = [
     ),
   },
   {
-    to: '/accounts',
+    to: '/app/accounts',
     label: 'Accounts',
     icon: (
       <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -24,7 +25,7 @@ const NAV = [
     ),
   },
   {
-    to: '/transactions',
+    to: '/app/transactions',
     label: 'Transactions',
     icon: (
       <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -34,7 +35,7 @@ const NAV = [
     ),
   },
   {
-    to: '/categories',
+    to: '/app/categories',
     label: 'Categories',
     icon: (
       <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
@@ -46,6 +47,14 @@ const NAV = [
 ]
 
 export default function Layout() {
+  const { user, logout } = useAuth()
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    logout()
+    navigate('/')
+  }
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -68,6 +77,17 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
+        <div className="sidebar-footer">
+          {user && <div className="sidebar-user">{user.email}</div>}
+          <button className="sidebar-signout" onClick={handleLogout}>
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            Sign out
+          </button>
+        </div>
       </aside>
       <main className="main-content">
         <Outlet />
